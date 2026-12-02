@@ -25,6 +25,7 @@ import org.setu.studyspotfinder.R
 import org.setu.studyspotfinder.data.AppData
 import org.setu.studyspotfinder.data.LocationHelper
 import org.setu.studyspotfinder.models.StudySpot
+import org.setu.studyspotfinder.ui.picker.LocationPickerActivity
 
 // this one screen does double duty, it adds a spot and edits one.
 // how does it know wich? the id extra in the intent, no id = add, an id = edit that spot.
@@ -48,6 +49,23 @@ class AddEditActivity : AppCompatActivity() {
 
     // fills the lat/lon boxes from the gps
     private lateinit var useLocationButton: MaterialButton
+
+    // the pin picker hands back a lat/lng, whatever spot on the map the user chose
+    private val pickLocation =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode != RESULT_OK) return@registerForActivityResult
+
+            val lat = result.data?.getDoubleExtra("lat", Double.NaN)
+            val lng = result.data?.getDoubleExtra("lng", Double.NaN)
+
+            if (lat != null && lng != null && !lat.isNaN() && !lng.isNaN()) {
+                xInput.setText(lat.toString())
+                yInput.setText(lng.toString())
+                // a picked spot is always on earth, so clear any old red error text
+                xLayout.error = null
+                yLayout.error = null
+            }
+        }
 
     // only asks when the user actually taps the button, not when the screen opens
     private val locationPermission =
@@ -204,6 +222,24 @@ class AddEditActivity : AppCompatActivity() {
             }
         }
 
+        // opens the full screen map picker, the result lands in the launcher above
+        val pickOnMapButton = MaterialButton(this).apply {
+            text = getString(R.string.pick_on_map)
+            setOnClickListener {
+                val intent = Intent(this@AddEditActivity, LocationPickerActivity::class.java)
+
+                // start the pin where the form already points, if it has usable numbers
+                xInput.text.toString().toDoubleOrNull()
+                    ?.takeIf { it in -90.0..90.0 }
+                    ?.let { intent.putExtra("lat", it) }
+                yInput.text.toString().toDoubleOrNull()
+                    ?.takeIf { it in -180.0..180.0 }
+                    ?.let { intent.putExtra("lng", it) }
+
+                pickLocation.launch(intent)
+            }
+        }
+
         // the category dropdown, we pull the options out of res/values/arrays.xml
         val categories = resources.getStringArray(R.array.categories)
 
@@ -261,6 +297,7 @@ class AddEditActivity : AppCompatActivity() {
         root.addView(xLayout)
         root.addView(yLayout)
         root.addView(useLocationButton)
+        root.addView(pickOnMapButton)
         root.addView(categoryLayout)
         root.addView(imagePreview)
         root.addView(pickButton)

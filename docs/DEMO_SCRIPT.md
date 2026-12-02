@@ -3,14 +3,15 @@
 Assignment 2 · Study Spot Finder & Tracker · 20106742
 
 Aim for about 8 minutes of talking with 2 minutes of slack. Practise once with a timer.
-Before recording: clear app data, make sure the Maps key is in `local.properties`, and
-have one photo in the emulator's gallery.
+Works for the live demo and for a recording. Before a rehearsal: clear app data, make sure
+the Maps key is in `local.properties`, and have one photo in the emulator's gallery.
 
 | Time | Show | Say |
 |---|---|---|
 | 0:00 | Cold start → splash → login screen | "Cold start. The splash uses the AndroidX SplashScreen API. There is no session yet, so `MainActivity` sends me to the auth screen instead of drawing the list." |
 | 0:35 | Register a new account → lands on empty list | "Passwords are PBKDF2-hashed with a random salt in `AuthManager`; only salt and hash go into `users.json`. The account gets its own `spots_<userId>.json`, so two users on this device cannot see each other's spots." |
-| 1:15 | Add a spot: title, description, category, photo, Use my location → Save | "The photo picker is OpenDocument with a persistable URI permission, so the image survives a restart. The location button uses the fused provider. On save, `StudySpot.validate()` blocks a blank name and coordinates outside −90..90 / −180..180." |
+| 1:15 | Add a spot: title, description, category, photo → **Pick on map** → tap somewhere, drag pin, Use this location → Save | "The photo picker is OpenDocument with a persistable URI permission, so the image survives a restart. Pick on map opens a full-screen Google Map with a draggable pin, so a spot can be anywhere — no need to be standing there. It returns lat/lng through an activity result and drops them into the form. On save, `StudySpot.validate()` blocks a blank name and coordinates outside −90..90 / −180..180." |
+| 2:20 | Tap **Use my location** in a second spot's form | "The fused provider fills the same two fields — the pin picker and the GPS both end up in the same validated coordinates." |
 | 2:30 | Add a second spot quickly (different category) | "Same form, no id extra, so the repository creates instead of updating." |
 | 3:00 | Type in search, tap a category chip, toggle A–Z | "All three live in `MainPresenter`: query, category filter and sort flag are combined on every change. The activity only renders what the presenter returns — that is the MVP split that makes the tests possible." |
 | 4:00 | Tap a card → detail screen | "The detail screen reads the spot by id in `onResume`, so an edit shows up the moment I come back." |

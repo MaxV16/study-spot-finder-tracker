@@ -16,6 +16,8 @@ on the same device never see each other's lists.
   account gets its own `spots_<userId>.json` file.
 - See every spot on a Google Map, tap a marker for an info window, add a spot by
   long-pressing the map or by pressing the current-location button.
+- Pick any location on a map with a draggable pin (not just where the phone is), and the
+  chosen latitude/longitude drops straight into the form.
 - Individual detail screen with the photo, description, category and coordinates.
 - Navigation drawer (Spots, Map, Settings, About, Log out).
 - Dark mode that persists, Material 3 widgets, splash screen and screen transitions.
@@ -67,6 +69,7 @@ app/src/main/java/org/setu/studyspotfinder/
     main/MainPresenter.kt      search, category filter, sort, delete (no Android imports)
     auth/AuthActivity.kt       login + signup tabs
     map/MapActivity.kt         markers, long-press add, current location
+    picker/LocationPickerActivity.kt  full-screen map + draggable pin, returns lat/lng
     detail/SpotDetailActivity.kt
     settings/SettingsActivity.kt
 ```

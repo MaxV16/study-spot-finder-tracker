@@ -66,6 +66,10 @@
     <string name="all_categories">All</string>
     <string name="dark_mode">Dark mode</string>
     <string name="use_my_location">Use my location</string>
+    <string name="pick_on_map">Pick on map</string>
+    <string name="pick_location_title">Pick a location</string>
+    <string name="pick_location_hint">Tap the map or drag the pin to choose where the spot is.</string>
+    <string name="use_this_location">Use this location</string>
     <string name="my_location">My location</string>
     <string name="location_denied">Location permission is needed to use this.</string>
     <string name="location_unavailable">Could not get a location fix. Try again near a window.</string>
